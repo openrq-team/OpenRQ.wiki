@@ -1,1 +1,1 @@
-Welcome to the 526170746f7251 wiki!
+Welcome to the OpenRQ wiki!
