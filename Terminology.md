@@ -37,7 +37,7 @@
   <dd>Naturally, being RaptorQ a systematic code, if all the source symbols are received then the decoding is immediate. However, when that is not the case, the decoder will try to fill in the gaps of the missing source symbols with the received source symbols and try to recover the original data from that set of encoding symbols. Hence, the number of received repair symbols must be at least equal to the number of missing source symbols (i.e., zero symbols of overhead). However, the application may force that some amount of extra repair symbols must be received before trying to decode. These are overhead symbols. The probability of a successful decoding <b>greatly</b> increases with each extra repair symbol used. Generally one or two extra repair symbols are enough to assure a very high probability of success (10^-5 to 10^-7).</dd>
 </dl>
 
-For a visual description of terminology introduced here, please see this image below:
+For a visual description of terminology introduced here, please see this image below. In that example, the decoding overhead that will be used is two extra repair symbols.
 ![Communication using RaptorQ](https://i.imgur.com/QOSUDHX.png)
 
 You can also get more terminology on the package description section of our [Javadoc](https://zemasa.github.io/OpenRQ/docs/net/fec/openrq/package-summary.html#package_description).
