@@ -33,5 +33,9 @@
   <dt>Source Block</dt>
   <dd>The data to be transmitted is first <i>partitioned</i> into source blocks. The encoding and decoding processes will be independent for each source block. Source block may differ in the number of source symbols (according with the partitioning algorithm used). However, when respecting the standard's suggestion, the difference will go only up to one source symbol.</dd>
 
-  <dt></dt>
+  <dt>Decoding overhead</dt>
+  <dd>Naturally, being RaptorQ a systematic code, if all the source symbols are received then the decoding is immediate. However, when that is not the case, the decoder will try to fill in the gaps of the missing source symbols with the received source symbols and try to recover the original data from that set of encoding symbols. Hence, the number of received repair symbols must be at least equal to the number of missing source symbols (i.e., zero symbols of overhead). However, the application may force that some amount of extra repair symbols must be received before trying to decode. These are overhead symbols. The probability of a successful decoding <b>greatly</b> increases with each extra repair symbol used. Generally one or two extra repair symbols are enough to assure a very high probability of success (10^-5 to 10^-7).</dd>
 </dl>
+
+For a visual description of terminology introduced here, please see this image below:
+![Communication using RaptorQ](https://i.imgur.com/QOSUDHX.png)
