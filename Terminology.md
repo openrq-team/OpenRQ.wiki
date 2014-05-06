@@ -39,3 +39,5 @@
 
 For a visual description of terminology introduced here, please see this image below:
 ![Communication using RaptorQ](https://i.imgur.com/QOSUDHX.png)
+
+You can also get more terminology on the package description section of our [Javadoc](https://zemasa.github.io/OpenRQ/docs/net/fec/openrq/package-summary.html#package_description).
