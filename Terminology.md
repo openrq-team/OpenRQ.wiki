@@ -21,7 +21,7 @@
 ## En/Decoding Process Terminology
 
 <dl>
-  <dt>Symbol</dt>
+  <dt>Symbols</dt>
   <dd>A <b>symbol</b> is the finite data unit used in the encoding and decoding processes. All symbols are the same size (e.g., <i>T</i>  bytes), because of this the last symbol of each source block may need to be padded with zeros. We can talk about source symbols (original data) and encoding symbols (which result from the encoding process), but specifically there are three types of symbols:
 
 <ul>
@@ -30,7 +30,7 @@
     <li><b>Padding symbols:</b> these are only used internally by the encoding and decoding processes, thus are transparent to the application/user.
 </ul></dd>
 
-  <dt>Source Block</dt>
+  <dt>Source Blocks</dt>
   <dd>The data to be transmitted is first <i>partitioned</i> into source blocks. The encoding and decoding processes will be independent for each source block. Source block may differ in the number of source symbols (according with the partitioning algorithm used). However, when respecting the standard's suggestion, the difference will go only up to one source symbol.</dd>
 
   <dt>Decoding overhead</dt>
