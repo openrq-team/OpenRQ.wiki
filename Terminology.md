@@ -40,4 +40,4 @@
 For a visual description of terminology introduced here, please see this image below. In that example, the decoding overhead that will be used is two extra repair symbols.
 ![Communication using RaptorQ](https://i.imgur.com/QOSUDHX.png)
 
-You can also get more terminology on the package description section of our [Javadoc](https://zemasa.github.io/OpenRQ/docs/net/fec/openrq/package-summary.html#package_description).
+You can also get more terminology on the package description section of our [Javadoc](http://www.lasige.di.fc.ul.pt/openrq/docs/net/fec/openrq/package-summary.html#package_description).
