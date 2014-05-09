@@ -19,6 +19,6 @@ OpenRQ is intended as an erasure corrector for unreliable or noisy communication
 ---
 
 ### More information
-- [Download and Install](https://github.com/zemasa/OpenRQ/wiki/Download-and-Install)
+- [Download and Install](https://github.com/openrq-team/OpenRQ/wiki/Download-and-Install)
 - [Javadoc Documentation](http://www.lasige.di.fc.ul.pt/openrq/docs)
-- [Terminology](https://github.com/zemasa/OpenRQ/wiki/Terminology)
+- [Terminology](https://github.com/openrq-team/OpenRQ/wiki/Terminology)
