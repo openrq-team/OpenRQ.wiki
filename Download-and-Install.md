@@ -1,10 +1,10 @@
 ### 1 - Download the Jar file
 <big><pre>
 Download the Jar for the latest release at
-https://github.com/zemasa/OpenRQ/releases/latest
+https://github.com/openrq-team/OpenRQ/releases/latest
 </big></pre>
 
-_You may also check previous releases [here](https://github.com/zemasa/OpenRQ/releases)._
+_You may also check previous releases [here](https://github.com/openrq-team/OpenRQ/releases)._
 
 ### 2 - Use OpenRQ in your Java application
 - Via _CLASSPATH_: <big><pre>Add the downloaded Jar file to your Java _CLASSPATH_
