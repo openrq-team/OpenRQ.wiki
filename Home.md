@@ -4,8 +4,6 @@ OpenRQ provides a way to encode and decode data according to the fountain erasur
 
 OpenRQ offers a rich open source Java API to developers who wish to incorporate erasure codes in their Content Delivery Protocols.
 
----
-
 ### Where to use OpenRQ
 
 OpenRQ is intended as an erasure corrector for unreliable or noisy communication channels. Typically, the following steps are performed:
@@ -15,8 +13,6 @@ OpenRQ is intended as an erasure corrector for unreliable or noisy communication
   4. Data is decoded from the encoding packets, resulting in the original data.
 
 **Note:** *The use of OpenRQ is also recommended in situations where retransmissions are costly, such as when broadcasting data to multiple destinations, or when communication links are one-way.*
-
----
 
 ### More information
 - [Download and Install](https://github.com/openrq-team/OpenRQ/wiki/Download-and-Install)
