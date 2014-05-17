@@ -28,4 +28,4 @@ No matter how high the symbol overhead is, at the end of the day RaptorQ is stil
 Dealing with decoding failures is a task for the user of OpenRQ. Here are some strategies for handling decoding failures:
 - **Request missing source symbols**. This strategy works well if there is a back channel from receivers to senders of data. Additionally, receivers may also indicate which repair symbols have been received, so that senders may transmit new ones.
 - **Wait for more encoding symbols**. This strategy works well if there is no back channel (or if it would be expensive to have one) and the sender is continually transmitting encoding packets in a cyclic fashion.
-- **Work with available data**. Sometimes applications, such as video streaming ones, can simply tolerate data losses (video frames for example).
+- **Work with available data**. Sometimes applications, such as video streaming ones, can simply tolerate data losses (video frames for example). In these situations, the receiver may use the available data composed of the received source symbols so far.
