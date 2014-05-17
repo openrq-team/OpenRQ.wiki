@@ -3,6 +3,8 @@ Here are the most relevant concepts related to **RaptorQ**, that a user of OpenR
 - [Source blocks](#srcblocks)
 - [Decoding failure](#decfailure)
 
+---
+
 #### <a name="symbols"></a> Symbols
 
 A symbol is the most basic data unit used in the encoding and decoding processes. All symbols are the same size, which in some cases implies that the last symbol is padded with zeros. We can talk about source symbols (original data) and encoding symbols (which result from the encoding process), but specifically there are two types of symbols:
