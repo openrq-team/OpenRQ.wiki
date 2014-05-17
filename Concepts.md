@@ -1,17 +1,17 @@
 Here are the most relevant concepts related to **RaptorQ**, that a user of OpenRQ needs to be aware of. For a brief introduction to RaptorQ, visit [this wiki page](https://github.com/openrq-team/OpenRQ/wiki/What-is-RaptorQ-%3F):
-- [Symbols](#symbols)
-- [Source blocks](#srcblocks)
-- [Decoding failure](#decfailure)
+- [Symbols](#-symbols)
+- [Source blocks](#-source-blocks)
+- [Decoding failure](#-decoding-failure)
 
 ---
 
-#### <a name="symbols"></a> Symbols
+#### <a name="-symbols"></a> Symbols
 
 A symbol is the most basic data unit used in the encoding and decoding processes. All symbols are the same size, which in some cases implies that the last symbol is padded with zeros. We can talk about source symbols (original data) and encoding symbols (which result from the encoding process), but specifically there are two types of symbols:
 - **Source symbols** are encoding symbols that contain the actual original data; source symbols are part of the encoding symbols as a consequence of RaptorQ being a [systematic code](https://en.wikipedia.org/wiki/Systematic_code)
 - **Repair symbols** are encoding symbols which add the necessary redundancy to assure error recovery with high probability
 
-#### <a name="srcblocks"></a> Source blocks
+#### <a name="-source-blocks"></a> Source blocks
 
 The data to be transmitted is first _partitioned_ into source blocks. The encoding and decoding processes will be independent for each source block, and each source block may differ in the number of source symbols, but typically the variation is at most one source symbol.
 
@@ -21,7 +21,7 @@ For a visual description of source symbols and blocks, refer to the image below.
 
 ![Communication using RaptorQ](http://openrq-team.github.io/openrq/resources/RaptorQ_diagram.png)
 
-#### <a name="decfailure"></a> Decoding failure
+#### <a name="-decoding-failure"></a> Decoding failure
 
 No matter how high the symbol overhead is, at the end of the day RaptorQ is still a probabilistic code, which means there is always a chance for the decoding process to fail on a particular source block.
 
