@@ -1,6 +1,4 @@
-### OpenRQ Wiki
-
-Welcome to the OpenRQ Wiki!
+**Welcome to the OpenRQ Wiki!**
 
 Please follow any of the links below for further information:
 * [Introduction](https://github.com/openrq-team/OpenRQ/wiki/Introduction)
