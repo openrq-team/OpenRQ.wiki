@@ -1,6 +1,6 @@
-**Welcome to the OpenRQ Wiki!**
+##OpenRQ: _an open-source RaptorQ implementation_
 
-Please follow any of the links below for further information:
+Welcome to the OpenRQ Wiki! Please follow any of the links below for further information:
 * [Introduction](https://github.com/openrq-team/OpenRQ/wiki/Introduction)
 * [Concepts](https://github.com/openrq-team/OpenRQ/wiki/Concepts)
  * [What is RaptorQ ?](https://github.com/openrq-team/OpenRQ/wiki/What-is-RaptorQ-%3F)
