@@ -5,6 +5,7 @@ Here are the most relevant concepts related to **RaptorQ** that a user of OpenRQ
 - [Symbols](#-symbols)
 - [Symbol overhead](#-symbol-overhead)
 - [Decoding failure](#-decoding-failure)
+- [Diagram of RaptorQ](#-diagram-of-raptorq)
 
 ---
 
@@ -20,7 +21,7 @@ Source data is first _partitioned_ into contiguous portions, called source block
 
 A symbol is the most basic data unit with a fixed size used in RaptorQ. It is categorized as a **source symbol** if it is a contiguous portion of a source block, or as a **repair symbol** if it is a generated piece of data containing necessary redundancy to assure error recovery with high probability. Both repair and source symbols are part of an encoder output, as a consequence of RaptorQ being a [systematic code](https://en.wikipedia.org/wiki/Systematic_code). We refer to these in general as **encoding symbols**, which are transmitted inside encoding packets. An encoding packet contains one or more encoding symbols, as well as extra information that allows the receiver to identify the individual symbols.
 
-_For a visual description of source blocks and encoding symbols, refer to the image at the bottom of the page._
+_For a visual description of source blocks and encoding symbols, refer to the [diagram image](#-diagram-of-raptorq)._
 
 #### <a name="-symbol-overhead"></a> Symbol overhead
 
