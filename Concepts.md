@@ -33,4 +33,7 @@ When decoding a source block with a given symbol overhead, there is a small prob
 - **Waiting for more encoding symbols**. This strategy works well if there is no back channel (or if it would be expensive to have one) and the sender is continually transmitting encoding packets in a cyclic fashion.
 - **Working with available data**. Sometimes applications, such as video streaming ones, can simply tolerate data losses (video frames for example). In these situations, the receiver may use the available data composed of the received source symbols so far.
 
+---
+A diagram of communication using RaptorQ:
+
 ![Communication using RaptorQ](http://openrq-team.github.io/openrq/resources/RaptorQ_diagram.png)
