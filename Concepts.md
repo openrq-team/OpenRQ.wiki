@@ -1,6 +1,6 @@
 Here are the most relevant concepts related to **RaptorQ** that a user of OpenRQ needs to be aware of. For a brief introduction to RaptorQ, visit the Wiki page ["What is RaptorQ?"](https://github.com/openrq-team/OpenRQ/wiki/%22What-is-RaptorQ%3F%22).
 
-- [Source data)(#-source-data)
+- [Source data](#-source-data)
 - [Source blocks](#-source-blocks)
 - [Symbols](#-symbols)
 - [Symbol overhead](#-symbol-overhead)
