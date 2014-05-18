@@ -1,6 +1,6 @@
 Here are the most relevant concepts related to **RaptorQ** that a user of OpenRQ needs to be aware of. For a brief introduction to RaptorQ, visit the Wiki page ["What is RaptorQ?"](https://github.com/openrq-team/OpenRQ/wiki/%22What-is-RaptorQ%3F%22).
 
-- [Source data](#-source-data)
+- [Source data)(#-source-data)
 - [Source blocks](#-source-blocks)
 - [Symbols](#-symbols)
 - [Symbol overhead](#-symbol-overhead)
@@ -8,7 +8,7 @@ Here are the most relevant concepts related to **RaptorQ** that a user of OpenRQ
 
 ---
 
-#### <a name="-source-data"</a> Source data
+#### <a name="-source-data"></a> Source data
 
 Source data is the generic term we give to the object to be encoded/decoded by RaptorQ. It can be a fixed-size sequence of bits, a file or a stream of bits.
 
