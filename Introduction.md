@@ -2,7 +2,7 @@ OpenRQ provides a way to encode and decode data according to the fountain erasur
 
 OpenRQ offers a rich open source Java API to developers who wish to incorporate erasure codes in their Content Delivery Protocols.
 
-Detailed information about the project can be found in the [Concepts](https://github.com/openrq-team/OpenRQ/wiki/Concepts) wiki page.
+Detailed information about concepts used throughout the project can be found in the [Concepts](https://github.com/openrq-team/OpenRQ/wiki/Concepts) Wiki page.
 
 ### Where to use OpenRQ
 
