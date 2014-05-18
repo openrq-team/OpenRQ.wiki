@@ -25,8 +25,8 @@ _For more information visit the [Wikipedia article on Erasure code](https://en.w
 ##### <a name="-fountain-code"></a> Fountain code
 
 A class of erasure codes with two important properties:
-- an arbitrary number of encoding symbols can be produced on the fly, simplifying the adaptation to varying loss rates;
-- the data can be reconstructed with high probability from any subset of the encoding symbols (of size equal to ``K`` symbols plus a small symbol overhead).
+- an **arbitrary** number of encoding symbols can be produced on the fly, simplifying the adaptation to varying loss rates;
+- the data can be reconstructed with high probability from **any subset** of the encoding symbols (of size equal to ``K`` symbols plus a small symbol overhead).
 
 _For more information visit the [Wikipedia article on Fountain code](https://en.wikipedia.org/wiki/Fountain_code)._
 
@@ -35,6 +35,6 @@ _For more information visit the [Wikipedia article on Fountain code](https://en.
 Currently, the closest solution to an ideal _digital fountain code_ and specified by the FEC Scheme described in  [RFC 6330](https://tools.ietf.org/html/rfc6330). It has the capability of achieving constant per-symbol encoding/decoding cost with a symbol overhead near zero.
 
 For example, from data partitioned into ``K`` source symbols, the RaptorQ decoder can:
-- with a set of **any** ``K`` encoding symbols, successfully decode the original data with 99% probability
-- with a set of **any** ``K + 1`` encoding symbols, successfully decode the original data with 99,99% probability
-- with a set of **any** ``K + 2`` encoding symbols, successfully decode the original data with 99,9999% probability (one in a million chance of failure)
+- with a set of any ``K`` encoding symbols, successfully decode the original data with **99%** probability
+- with a set of any ``K + 1`` encoding symbols, successfully decode the original data with **99,99%** probability
+- with a set of any ``K + 2`` encoding symbols, successfully decode the original data with **99,9999%** probability (one in a million chance of failure)
