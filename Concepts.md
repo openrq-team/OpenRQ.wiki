@@ -3,15 +3,16 @@ Here are the most relevant concepts related to **RaptorQ** that a user of OpenRQ
 - [Source data](#-source-data)
 - [Source blocks](#-source-blocks)
 - [Symbols](#-symbols)
+- [Diagram of RaptorQ](#-diagram-of-raptorq)
+- [FEC Parameters](#-fec-parameters)
 - [Symbol overhead](#-symbol-overhead)
 - [Decoding failure](#-decoding-failure)
-- [Diagram of RaptorQ](#-diagram-of-raptorq)
 
 ---
 
 #### <a name="-source-data"></a> Source data
 
-Source data is the generic term we give to the object to be encoded/decoded by RaptorQ. It can be a fixed-size sequence of bits, a file or a stream of bits.
+Source data is the generic term we give to the object to be encoded/decoded by RaptorQ. It can be, for example, a fixed-size sequence of bits, a file or a stream of bits.
 
 #### <a name="-source-blocks"></a> Source blocks
 
@@ -19,9 +20,24 @@ Source data is first _partitioned_ into contiguous portions, called source block
 
 #### <a name="-symbols"></a> Symbols
 
-A symbol is the most basic data unit with a fixed size used in RaptorQ. It is categorized as a **source symbol** if it is a contiguous portion of a source block, or as a **repair symbol** if it is a generated piece of data containing necessary redundancy to assure error recovery with high probability. Both repair and source symbols are part of an encoder output, as a consequence of RaptorQ being a [systematic code](https://en.wikipedia.org/wiki/Systematic_code). We refer to these in general as **encoding symbols**, which are transmitted inside encoding packets. An encoding packet contains one or more encoding symbols, as well as extra information that allows the receiver to identify the individual symbols.
+A symbol is the most basic data unit with a fixed size used in RaptorQ. It is categorized as a **source symbol** if it is a contiguous portion of a source block, or as a **repair symbol** if it is a generated piece of data containing necessary redundancy to assure error recovery with high probability. Both repair and source symbols are part of an encoder output, as a consequence of RaptorQ being a [systematic code](https://en.wikipedia.org/wiki/Systematic_code). We refer to these in general as **encoding symbols**, which are transmitted inside encoding packets.
 
-_For a visual description of source blocks and encoding symbols, refer to the [diagram image](#-diagram-of-raptorq)._
+An encoding packet contains one or more encoding symbols, as well as extra information that allows the receiver to identify the individual symbols. As the encoded symbols are received, they are being collected by the decoder. When sufficient symbols are available, the receiver starts the decoding process and obtains the source data with high probability (decoding failures are addressed in [another section](#-decoding-failure)).
+
+#### <a name="-diagram-of-raptorq"></a> Diagram of RaptorQ
+
+![Communication using RaptorQ](http://openrq-team.github.io/openrq/resources/RaptorQ_diagram.png)
+
+#### <a name="-fec-parameters"></a> FEC Parameters
+
+When transferring encoded data to a receiver, the receiver needs to know the source data length since encoded data may be padded, which increases the amount of decodable data. The receiver also needs to know into how many source blocks should the data be partitioned, as well as the number of source symbols in each source block. All of this information must be delivered from the sender to the receiver before the receiver starts collecting encoding symbols. We call this information the **FEC parameters**.
+
+The main FEC parameters are:
+- source data length
+- symbol size
+- number of source blocks
+
+The receiver uses the _source data length_ to "trim" any encoding padding, and uses the _symbol size_ to determine the number of source symbols in each source block.
 
 #### <a name="-symbol-overhead"></a> Symbol overhead
 
@@ -29,11 +45,7 @@ Imagine a source block being divided into ``K`` source symbols. Let ``N`` be the
 
 #### <a name="-decoding-failure"></a> Decoding failure
 
-When decoding a source block with a given symbol overhead, there is a small probability for decoding failure. This probability decreases as the symbol overhead increases. However small this probability is, decoding failures must still be addressed appropriately. There are multiple strategies for handling decoding failures, each dependent on the properties of the application or communication channel. For example, possible strategies include:
+When decoding a source block with a given [symbol overhead](#-symbol-overhead), there is a small probability for decoding failure. This probability decreases as the symbol overhead increases. However small this probability is, decoding failures must still be addressed appropriately. There are multiple strategies for handling decoding failures, each dependent on the properties of the application or communication channel. For example, possible strategies include:
 - **Requesting missing source symbols**. This strategy works well if there is a back channel from receivers to senders of data. Additionally, receivers may also indicate which repair symbols have been received, so that senders may transmit new ones.
 - **Waiting for more encoding symbols**. This strategy works well if there is no back channel (or if it would be expensive to have one) and the sender is continually transmitting encoding packets in a cyclic fashion.
 - **Working with available data**. Sometimes applications, such as video streaming ones, can simply tolerate data losses (video frames for example). In these situations, the receiver may use the available data composed of the received source symbols so far.
-
-#### <a name="-diagram-of-raptorq"></a> Diagram of RaptorQ
-
-![Communication using RaptorQ](http://openrq-team.github.io/openrq/resources/RaptorQ_diagram.png)
