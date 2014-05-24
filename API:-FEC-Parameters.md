@@ -1,35 +1,26 @@
 This page describes in detail the [FEC parameters](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-fec-parameters), how to create and transmit them, and shows some coding examples.
 
-- [Introduction](#-introduction)
+Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated here to ``FECParameters`` for simplicity) is a container class for the FEC parameters. It is an **immutable** class and only instances that contain valid parameters can be created.
+
 - [Creating FEC Parameters](#-creating-fec-parameters)
 - [Transmitting FEC Parameters](#-transmitting-fec-parameters)
 - [Coding examples](#-coding-examples)
 
-### Introduction <a name="-introduction"></a>
-
-FEC parameters consist of some values that help a receiver understanding the **format of the encoded data** transmitted by a sender, so the receiver can decode it appropriately. The parameters are:
-- **source data length**: the length of the source data, in number of bytes. Since encoded data may contain extra padding bytes, this value allows a decoder to infer the real size of the decoded data.
-- **symbol size**: the size of a symbol, in number of bytes. This value represents the size of an encoding symbol (source or repair), except the size of the last source symbol, which may be smaller.
-- **number of source blocks**: the number of source blocks into which the source data is partitioned. Each source block is encoded/decoded independently, and not every one is divided into the same number of source symbols.
-- **interleaver length**<sup>*</sup>: the number of sub-blocks per source block into which the source data is interleaved. This value influences the level of [uniform interleaving](https://en.wikipedia.org/wiki/Forward_error_correction#Interleaving) used before encoding a source block. A value of 1 means no interleaving is used, and a higher value means more interleaving per source block.
-
-<sup>*</sup>_Currently, interleaving is disabled so the interleaver length can only be 1._
-
-The first three FEC parameters are sufficient for a receiver to infer the **number of source symbols** in each source block.
-
-Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated here to ``FECParameters`` for simplicity) is a container class for the FEC parameters. It is an immutable class and only instances that contain valid parameters can be created.
+---
 
 ### Creating FEC Parameters <a name="-creating-fec-parameters"></a>
 
-To create an instance of ``FECParameters`` a programmer may use one of these static factory methods:
+To create an instance of ``FECParameters`` you may use one of these static factory methods:
 - [``FECParameters.newParameters(dataLength, symbolSize, numSourceBlocks)``][newParams]
+
+ In this method you need to explicitly indicate the symbol size and the number of source blocks.
 - [``FECParameters.deriveParameters(dataLength, payloadLength, maxDecodingBlockSize)``][deriveParams]
 
-The first method receives straight FEC parameter values. The programmer needs to explicitly indicate the symbol size and the number of source blocks.
+ In this method the FEC parameters are derived from the provided **deriver parameters**, which are values typically present in communication protocols:
+ - The **payload length** denotes the minimum length of a packet payload containing one encoding symbol. _It is equivalent to the symbol size parameter_.
+ - The **maximum size for a block decodable in working memory** is associated to limitations on the receiver's working memory for flow control purposes, for example.
 
-The second method receives values that are typically available to a programmer with access to details about a communication protocol. The FEC parameters are derived from these **deriver parameters**:
-- The **payload length** denotes the minimum length of a packet payload containing one encoding symbol. _It is equivalent to the symbol size parameter_.
-- The **maximum size for a block decodable in working memory** is associated to limitations on the receiver's working memory for flow control purposes, for example.
+> _Use the first method if you need to control the number of source blocks your data is partitioned into. Use the second method if you need to upper bound the decoder working memory per source block._
 
 ### Transmitting FEC Parameters <a name="-transmitting-fec-parameters"></a>
 
@@ -43,7 +34,25 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ### Coding examples <a name="-coding-examples"></a>
 
-TODO.
+Creating an instance of ``FECParameters`` using a fixed payload length value:
+```java
+import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
+import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
+import static net.fec.openrq.parameters.ParameterChecker.minAllowedDecodingBlockSize;
+
+private static final int PAYLOAD_SIZE = 1500 - 8 - 20; // UDP-Ipv4 payload length
+ 
+public static FECParameters getParameters(long dataLen, int maxDecMem) {
+    if (dataLen < minDataLength())
+        throw new IllegalArgumentException("data length is too small");
+    if (dataLen > maxAllowedDataLength(PAYLOAD_SIZE))
+        throw new IllegalArgumentException("data length is too large");
+    if (maxDecMem < minAllowedDecodingBlockSize(dataLen, PAYLOAD_SIZE))
+        throw new IllegalArgumentException("max decoder memory is too small");
+
+    return FECParameters.deriveParameters(dataLen, PAYLOAD_SIZE, maxDecMem);
+}
+```
 
 <!--- links -->
 [FECParameters]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html
@@ -72,7 +81,7 @@ TODO.
 
 [DataInput]: http://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html
 
-[readFromInt]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#readFrom(java.io.DataInput)
+[readFromIn]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#readFrom(java.io.DataInput)
 
 [DataInputStream]: http://docs.oracle.com/javase/7/docs/api/java/io/DataInputStream.html
 
