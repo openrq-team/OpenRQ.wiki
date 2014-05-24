@@ -32,12 +32,13 @@ An encoding packet contains one or more encoding symbols, as well as extra infor
 
 When transferring encoded data to a receiver, the receiver needs to know the source data length since encoded data may be padded, which increases the amount of decodable data. The receiver also needs to know into how many source blocks should the data be partitioned, as well as the number of source symbols in each source block. All of this information must be delivered from the sender to the receiver before the receiver starts collecting encoding symbols. We call this information the **FEC parameters**.
 
-The main FEC parameters are:
-- source data length
-- symbol size
-- number of source blocks
+The FEC parameters are:
+- **source data length**: the length of the source data, in number of bytes. Since encoded data may contain extra padding bytes, this value allows a decoder to infer the real size of the decoded data.
+- **symbol size**: the size of a symbol, in number of bytes. This value represents the size of an encoding symbol (source or repair), except the size of the last source symbol, which may be smaller.
+- **number of source blocks**: the number of source blocks into which the source data is partitioned. Each source block is encoded/decoded independently, and not every one is divided into the same number of source symbols.
+- **interleaver length**<sup>*</sup>: the number of sub-blocks per source block into which the source data is interleaved. This value influences the level of [uniform interleaving](https://en.wikipedia.org/wiki/Forward_error_correction#Interleaving) used before encoding a source block. A value of 1 means no interleaving is used, and a higher value means more interleaving per source block.
 
-The receiver uses the _source data length_ to "trim" any encoding padding, and uses the _symbol size_ to determine the number of source symbols in each source block.
+<sup>*</sup>_Currently, interleaving is disabled so the interleaver length can only be 1._
 
 #### <a name="-symbol-overhead"></a> Symbol overhead
 
