@@ -34,7 +34,7 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ### Coding examples <a name="-coding-examples"></a>
 
-Creating an instance of ``FECParameters`` using a fixed payload length value:
+##### Creating an instance of ``FECParameters`` using a fixed payload length value:
 ```java
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
@@ -53,6 +53,8 @@ public static FECParameters getParameters(long dataLen, int maxDecMem) {
     return FECParameters.deriveParameters(dataLen, PAYLOAD_SIZE, maxDecMem);
 }
 ```
+In this example, we are deriving FEC parameters by fixing the payload length and varying the data length and maximum decoder memory. Since the number of source symbols is upper bounded, there is a maximum allowed source data length, given a certain symbol size (payload length). For a symbol size of (1500 - 8 - 20) bytes, the maximum allowed data length is 21254455296 bytes, or 19,79 GiB. Similarly, the decoder memory for a single source block is lower bounded due to the number of source blocks being upper bounded by 256.
+
 
 <!--- links -->
 [FECParameters]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html
