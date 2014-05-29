@@ -20,7 +20,7 @@ To create an instance of ``FECParameters`` you may use one of these static facto
  - The **payload length** denotes the minimum length of a packet payload containing one encoding symbol. _It is equivalent to the symbol size parameter_.
  - The **maximum size for a block decodable in working memory** is associated to limitations on the receiver's working memory for flow control purposes, for example.
 
-> _Use the first method if you need to control the number of source blocks your data is partitioned into. Use the second method if you need to upper bound the decoder working memory per source block._
+> **Hint:** _Use the first method if you need to control the number of source blocks your data is partitioned into. Use the second method if you need to upper bound the decoder working memory per source block._
 
 ### Transmitting FEC Parameters <a name="-transmitting-fec-parameters"></a>
 
