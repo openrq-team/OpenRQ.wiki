@@ -27,10 +27,10 @@ To create an instance of ``FECParameters`` you may use one of these static facto
 It is possible to convert the parameters to a sequence of bytes in a specific format, and parse ``FECParameters`` instances from well defined sequences of bytes. Methods are provided to write/read the sequence of bytes using:
 - **A ``byte[]``**: see [write][writeToArray] and [read][readFromArray] methods.
 - **A [``ByteBuffer``][ByteBuffer]**: see [write][writeToBuf] and [read][readFromBuf] methods.
-- **A [``DataOutput``][DataOutput] for writing**: see [write][writeToOut] method; use for example instances of [``DataOutputStream``][DataOutputStream] and [``ObjectOutputStream``][ObjectOutputStream].
-- **A [``DataInput``][DataInput] for reading**: see [read][readFromIn] method; use for example instances of  [``DataInputStream``][DataInputStream] and [``ObjectInputStream``][ObjectInputStream].
-- **A [``WritableByteChannel``][WritableByteChannel] for writing**: see [write][writeToCh] method; use for example instances of [``SocketChannel``][SocketChannel] and [``FileChannel``][FileChannel].
-- **A [``ReadableByteChannel``][ReadableByteChannel] for reading**: see [read][readFromCh] method; use for example instances of [``SocketChannel``][SocketChannel] and [``FileChannel``][FileChannel].
+- **A [``DataOutput``][DataOutput]**: see [write][writeToOut] method; use for example instances of [``DataOutputStream``][DataOutputStream].
+- **A [``DataInput``][DataInput]**: see [read][readFromIn] method; use for example instances of  [``DataInputStream``][DataInputStream].
+- **A [``WritableByteChannel``][WritableByteChannel]**: see [write][writeToCh] method; use for example instances of [``SocketChannel``][SocketChannel].
+- **A [``ReadableByteChannel``][ReadableByteChannel]**: see [read][readFromCh] method; use for example instances of [``SocketChannel``][SocketChannel].
 
 ### Coding examples <a name="-coding-examples"></a>
 
@@ -79,23 +79,17 @@ In this example, we are deriving FEC parameters by fixing the payload length and
 
 [DataOutputStream]: http://docs.oracle.com/javase/7/docs/api/java/io/DataOutputStream.html
 
-[ObjectOutputStream]: http://docs.oracle.com/javase/7/docs/api/java/io/ObjectOutputStream.html
-
 [DataInput]: http://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html
 
 [readFromIn]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#readFrom(java.io.DataInput)
 
 [DataInputStream]: http://docs.oracle.com/javase/7/docs/api/java/io/DataInputStream.html
 
-[ObjectInputStream]: http://docs.oracle.com/javase/7/docs/api/java/io/ObjectInputStream.html
-
 [WritableByteChannel]: http://docs.oracle.com/javase/7/docs/api/java/nio/channels/WritableByteChannel.html
 
 [writeToCh]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#writeTo(java.nio.channels.WritableByteChannel)
 
 [SocketChannel]: http://docs.oracle.com/javase/7/docs/api/java/nio/channels/SocketChannel.html
-
-[FileChannel]: http://docs.oracle.com/javase/7/docs/api/java/nio/channels/FileChannel.html
 
 [ReadableByteChannel]: http://docs.oracle.com/javase/7/docs/api/java/nio/channels/ReadableByteChannel.html
 
