@@ -40,6 +40,8 @@ import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minAllowedDecodingBlockSize;
 
+// ...
+
 private static final int PAYLOAD_SIZE = 1500 - 8 - 20; // UDP-Ipv4 payload length
  
 public static FECParameters getParameters(long dataLen, int maxDecMem) {
