@@ -34,76 +34,43 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ### Coding examples <a name="-coding-examples"></a>
 
-##### Creating an instance of ``FECParameters`` using a fixed payload length value:
+##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size:
 ```java
-import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
-import static net.fec.openrq.parameters.ParameterChecker.minAllowedDecodingBlockSize;
+import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 
 // ...
 
-private static final int PAYLOAD_SIZE = 1500 - 8 - 20; // UDP-Ipv4 payload length
+// Fixed value for the payload length
+private static final int PAY_LEN = 1500 - 20 - 8; // UDP-Ipv4 payload length
+
+// Fixed value for the maximum decoding block size
+private static final int MAX_DEC_MEM = 8 * 1024 * 1024; // 8 MiB
+
+// The maximum allowed data length, given the parameters above
+public static final long MAX_DATA_LEN = maxAllowedDataLength(PAY_LEN, MAX_DEC_MEM);
 
 /**
- * Returns FEC parameters given a data length and a maximum size of a source block
- * decodable in working memory.
+ * Returns FEC parameters given a data length.
  *
  * @param dataLen
  *            The length of the source data
- * @param maxDecMem
- *            The maximum size of a source block decodable in working memory
  *
  * @return a new instance of <code>FECParameters</code>
+ * @throws IllegalArgumentException
+ *                If the provided data length is non-positive or surpasses
+ *                <code>MAX_DATA_LEN</code>
  */
-public static FECParameters getParameters(long dataLen, int maxDecMem) {
+public static FECParameters getParameters(long dataLen) {
     if (dataLen < minDataLength())
         throw new IllegalArgumentException("data length is too small");
-    if (dataLen > maxAllowedDataLength(PAYLOAD_SIZE))
+    if (dataLen > MAX_DATA_LEN)
         throw new IllegalArgumentException("data length is too large");
-    if (maxDecMem < minAllowedDecodingBlockSize(dataLen, PAYLOAD_SIZE))
-        throw new IllegalArgumentException("max decoder memory is too small");
 
-    return FECParameters.deriveParameters(dataLen, PAYLOAD_SIZE, maxDecMem);
+    return FECParameters.deriveParameters(dataLen, PAY_LEN, MAX_DEC_MEM);
 }
 ```
-In this example, we are deriving FEC parameters by fixing the payload length and varying the data length and maximum decoder memory. Since the number of source symbols is upper bounded, there is a maximum allowed source data length, given a certain symbol size (payload length). For a symbol size of (1500 - 8 - 20) bytes, the maximum allowed data length is 21254455296 bytes, or 19,79 GiB. Similarly, the decoder memory for a single source block is lower bounded due to the number of source blocks being upper bounded by 256.
-<br/>
-<br/>
-##### Creating an instance of ``FECParameters`` using a fixed maximum decoder working memory per source block:
-```java
-import static net.fec.openrq.parameters.ParameterChecker.isSymbolSizeOutOfBounds;
-import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
-import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
-import static net.fec.openrq.parameters.ParameterChecker.minAllowedDecodingBlockSize;
-
-// ...
-
-private static final int MAX_DECODER_MEM = 8 * 1024 * 1024; // 8 MiB
-
-/**
- * Returns FEC parameters given a data length and a payload length of a packet
- * containing one encoding symbol (equivalent to a symbol size).
- *
- * @param dataLen
- *            The length of the source data
- * @param payLen
- *            The payload length of a packet containing one encoding symbol
- *
- * @return a new instance of <code>FECParameters</code>
- */
-public static FECParameters getParameters(long dataLen, int payLen) {
-    if (dataLen < minDataLength())
-        throw new IllegalArgumentException("data length is too small");
-    if (isSymbolSizeOutOfBounds(payLen))
-        throw new IllegalArgumentException("payload length is out of bounds");
-    if (dataLen > maxAllowedDataLength(payLen))
-        throw new IllegalArgumentException("data length is too large");
-    if (MAX_DECODER_MEM < minAllowedDecodingBlockSize(dataLen, payLen))
-        throw new IllegalArgumentException("max decoder memory is too small");
-
-    return FECParameters.deriveParameters(dataLen, payLen, MAX_DECODER_MEM);
-}
-```
+In this example, we are deriving FEC parameters by fixing the payload length and the maximum decoder memory. For a symbol size of (1500 - 20 - 8) bytes and a maximum decoder memory of (8 * 1024 * 1024) bytes, the maximum allowed data length is 2145681408 bytes, or 1,99 GiB.
 
 <!--- links -->
 [FECParameters]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html
