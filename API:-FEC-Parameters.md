@@ -108,7 +108,7 @@ public static FECParameters getParameters(long dataLen) {
         throw new IllegalArgumentException("data length is too large");
 
     int numSBs = minAllowedNumSourceBlocks(dataLen, SYMB_SIZE);
-    return FECParameters.deriveParameters(dataLen, SYMB_SIZE, numSBs);
+    return FECParameters.newParameters(dataLen, SYMB_SIZE, numSBs);
 }
 ```
 In this example we use a fixed value for the symbol size for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We also make sure that the least number of source blocks is used, in order to maximize the number of source symbols in each block, which maximizes the utility of the RaptorQ code.
