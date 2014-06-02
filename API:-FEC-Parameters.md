@@ -36,39 +36,42 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
 ```java
-import net.fec.openrq.parameters.FECParameters;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
+import net.fec.openrq.parameters.FECParameters;
 
-// ...
 
-// Fixed value for the payload length
-private static final int PAY_LEN = 1500 - 20 - 8; // UDP-Ipv4 payload length
+public class MyParameters {
 
-// Fixed value for the maximum decoding block size
-private static final int MAX_DEC_MEM = 8 * 1024 * 1024; // 8 MiB
+    // Fixed value for the payload length
+    private static final int PAY_LEN = 1500 - 20 - 8; // UDP-Ipv4 payload length
 
-// The maximum allowed data length, given the parameters above
-public static final long MAX_DATA_LEN = maxAllowedDataLength(PAY_LEN, MAX_DEC_MEM);
+    // Fixed value for the maximum decoding block size
+    private static final int MAX_DEC_MEM = 8 * 1024 * 1024; // 8 MiB
 
-/**
- * Returns FEC parameters given a data length.
- *
- * @param dataLen
- *            The length of the source data
- *
- * @return a new instance of <code>FECParameters</code>
- * @throws IllegalArgumentException
- *                If the provided data length is non-positive or surpasses
- *                <code>MAX_DATA_LEN</code>
- */
-public static FECParameters getParameters(long dataLen) {
-    if (dataLen < minDataLength())
-        throw new IllegalArgumentException("data length is too small");
-    if (dataLen > MAX_DATA_LEN)
-        throw new IllegalArgumentException("data length is too large");
+    // The maximum allowed data length, given the parameters above
+    public static final long MAX_DATA_LEN = maxAllowedDataLength(PAY_LEN, MAX_DEC_MEM);
 
-    return FECParameters.deriveParameters(dataLen, PAY_LEN, MAX_DEC_MEM);
+
+    /**
+     * Returns FEC parameters given a data length.
+     * 
+     * @param dataLen
+     *            The length of the source data
+     * @return a new instance of <code>FECParameters</code>
+     * @throws IllegalArgumentException
+     *             If the provided data length is non-positive or surpasses
+     *             <code>MAX_DATA_LEN</code>
+     */
+    public static FECParameters getParameters(long dataLen) {
+
+        if (dataLen < minDataLength())
+            throw new IllegalArgumentException("data length is too small");
+        if (dataLen > MAX_DATA_LEN)
+            throw new IllegalArgumentException("data length is too large");
+
+        return FECParameters.deriveParameters(dataLen, PAY_LEN, MAX_DEC_MEM);
+    }
 }
 ```
 In this example, we use a fixed value for the payload length for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We enforce a limit on the working memory that is expended at the receiver for each source block being decoded, by using a fixed value for the the maximum decoding block size.
@@ -79,38 +82,41 @@ Since FEC parameters are bounded, there is a maximum length for the source data 
 <br/>
 ##### Creating an instance of ``FECParameters`` using a fixed value for the symbol size and a minimum value for the number of source blocks
 ```java
-import net.fec.openrq.parameters.FECParameters;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
-import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minAllowedNumSourceBlocks;
+import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
+import net.fec.openrq.parameters.FECParameters;
 
-// ...
 
-// Fixed value for the symbol size
-private static final int SYMB_SIZE = 1500 - 20 - 8; // UDP-Ipv4 payload length
+public class MyParameters {
 
-// The maximum allowed data length, given the parameter above
-public static final long MAX_DATA_LEN = maxAllowedDataLength(SYMB_SIZE);
+    // Fixed value for the symbol size
+    private static final int SYMB_SIZE = 1500 - 20 - 8; // UDP-Ipv4 payload length
 
-/**
- * Returns FEC parameters given a data length.
- *
- * @param dataLen
- *            The length of the source data
- *
- * @return a new instance of <code>FECParameters</code>
- * @throws IllegalArgumentException
- *                If the provided data length is non-positive or surpasses
- *                <code>MAX_DATA_LEN</code>
- */
-public static FECParameters getParameters(long dataLen) {
-    if (dataLen < minDataLength())
-        throw new IllegalArgumentException("data length is too small");
-    if (dataLen > MAX_DATA_LEN)
-        throw new IllegalArgumentException("data length is too large");
+    // The maximum allowed data length, given the parameter above
+    public static final long MAX_DATA_LEN = maxAllowedDataLength(SYMB_SIZE);
 
-    int numSBs = minAllowedNumSourceBlocks(dataLen, SYMB_SIZE);
-    return FECParameters.newParameters(dataLen, SYMB_SIZE, numSBs);
+
+    /**
+     * Returns FEC parameters given a data length.
+     * 
+     * @param dataLen
+     *            The length of the source data
+     * @return a new instance of <code>FECParameters</code>
+     * @throws IllegalArgumentException
+     *             If the provided data length is non-positive or surpasses
+     *             <code>MAX_DATA_LEN</code>
+     */
+    public static FECParameters getParameters(long dataLen) {
+
+        if (dataLen < minDataLength())
+            throw new IllegalArgumentException("data length is too small");
+        if (dataLen > MAX_DATA_LEN)
+            throw new IllegalArgumentException("data length is too large");
+
+        int numSBs = minAllowedNumSourceBlocks(dataLen, SYMB_SIZE);
+        return FECParameters.newParameters(dataLen, SYMB_SIZE, numSBs);
+    }
 }
 ```
 In this example we use a fixed value for the symbol size for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We also make sure that the least number of source blocks is used, in order to maximize the number of source symbols in each block, which maximizes the utility of the RaptorQ code.
