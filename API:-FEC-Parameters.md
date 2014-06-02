@@ -10,7 +10,7 @@ Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated 
 
 ### Creating FEC Parameters <a name="creating-fec-parameters-"></a>
 
-To create an instance of ``FECParameters`` you may use one of these static factory methods:
+To create an instance of ``FECParameters`` you can use one of these static factory methods:
 - [``FECParameters.newParameters(dataLength, symbolSize, numSourceBlocks)``][newParams]
 
  In this method you need to explicitly indicate the symbol size and the number of source blocks.
