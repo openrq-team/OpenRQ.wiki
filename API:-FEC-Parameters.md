@@ -34,7 +34,7 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ### Coding examples <a name="-coding-examples"></a>
 
-##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size:
+##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
 ```java
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
@@ -70,8 +70,50 @@ public static FECParameters getParameters(long dataLen) {
     return FECParameters.deriveParameters(dataLen, PAY_LEN, MAX_DEC_MEM);
 }
 ```
-In this example, we are deriving FEC parameters by fixing the payload length and the maximum decoder memory. For a symbol size of (1500 - 20 - 8) bytes and a maximum decoder memory of (8 * 1024 * 1024) bytes, the maximum allowed data length is 2145681408 bytes, or 1,99 GiB.
+In this example, we use a fixed value for the payload length for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We enforce a limit on the working memory that is expended at the receiver for each source block being decoded, by using a fixed value for the the maximum decoding block size.
 
+Since FEC parameters are bounded, there is a maximum length for the source data given a payload length and maximum decoding block size. For a payload length of 1472 bytes and a maximum decoding block size of 8 388 608 bytes, the maximum allowed data length is 2 145 681 408 bytes, or 1.99 GiB.
+<br/>
+<br/>
+<br/>
+##### Creating an instance of ``FECParameters`` using a fixed value for the symbol size and a minimum value for the number of source blocks
+```java
+import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
+import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
+import static net.fec.openrq.parameters.ParameterChecker.minAllowedNumSourceBlocks;
+
+// ...
+
+// Fixed value for the symbol size
+private static final int SYMB_SIZE = 1500 - 20 - 8; // UDP-Ipv4 payload length
+
+// The maximum allowed data length, given the parameter above
+public static final long MAX_DATA_LEN = maxAllowedDataLength(SYMB_SIZE);
+
+/**
+ * Returns FEC parameters given a data length.
+ *
+ * @param dataLen
+ *            The length of the source data
+ *
+ * @return a new instance of <code>FECParameters</code>
+ * @throws IllegalArgumentException
+ *                If the provided data length is non-positive or surpasses
+ *                <code>MAX_DATA_LEN</code>
+ */
+public static FECParameters getParameters(long dataLen) {
+    if (dataLen < minDataLength())
+        throw new IllegalArgumentException("data length is too small");
+    if (dataLen > MAX_DATA_LEN)
+        throw new IllegalArgumentException("data length is too large");
+
+    int numSBs = minAllowedNumSourceBlocks(dataLen, SYMB_SIZE);
+    return FECParameters.deriveParameters(dataLen, SYMB_SIZE, numSBs);
+}
+```
+In this example we use a fixed value for the symbol size for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We also make sure that the least number of source blocks is used, in order to maximize the number of source symbols in each block, which maximizes the utility of the RaptorQ code.
+
+Since FEC parameters are bounded, there is a maximum length for the source data given a symbol size. For a symbol size of 1472 bytes, the maximum allowed data length is 21 658 752 000 bytes, or 19.79 GiB.
 <!--- links -->
 [FECParameters]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html
 
