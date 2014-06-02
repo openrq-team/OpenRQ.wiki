@@ -2,13 +2,13 @@ This page describes in detail the [FEC parameters](https://github.com/openrq-tea
 
 Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated here to ``FECParameters`` for simplicity) is a container class for the FEC parameters. It is an **immutable** class and only instances that contain valid parameters can be created.
 
-- [Creating FEC Parameters](#-creating-fec-parameters)
-- [Transmitting FEC Parameters](#-transmitting-fec-parameters)
-- [Coding examples](#-coding-examples)
+- [Creating FEC Parameters](#creating-fec-parameters-)
+- [Transmitting FEC Parameters](#transmitting-fec-parameters-)
+- [Coding examples](#coding-examples-)
 
 ---
 
-### Creating FEC Parameters <a name="-creating-fec-parameters"></a>
+### Creating FEC Parameters <a name="creating-fec-parameters-"></a>
 
 To create an instance of ``FECParameters`` you may use one of these static factory methods:
 - [``FECParameters.newParameters(dataLength, symbolSize, numSourceBlocks)``][newParams]
@@ -22,7 +22,7 @@ To create an instance of ``FECParameters`` you may use one of these static facto
 
 > **Hint:** _Use the first method if you need to control the number of source blocks your data is partitioned into. Use the second method if you need to upper bound the decoder working memory per source block._
 
-### Transmitting FEC Parameters <a name="-transmitting-fec-parameters"></a>
+### Transmitting FEC Parameters <a name="transmitting-fec-parameters-"></a>
 
 It is possible to convert the parameters to a sequence of bytes in a specific format, and parse ``FECParameters`` instances from well defined sequences of bytes. Methods are provided to write/read the sequence of bytes using:
 - **A ``byte[]``**: see [write][writeToArray] and [read][readFromArray] methods.
@@ -32,7 +32,7 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 - **A [``WritableByteChannel``][WritableByteChannel]**: see [write][writeToCh] method; use for example instances of [``SocketChannel``][SocketChannel].
 - **A [``ReadableByteChannel``][ReadableByteChannel]**: see [read][readFromCh] method; use for example instances of [``SocketChannel``][SocketChannel].
 
-### Coding examples <a name="-coding-examples"></a>
+### Coding examples <a name="coding-examples-"></a>
 
 ##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
 ```java
