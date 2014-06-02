@@ -36,6 +36,7 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
 ```java
+import net.fec.openrq.parameters.FECParameters;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 
@@ -78,6 +79,7 @@ Since FEC parameters are bounded, there is a maximum length for the source data 
 <br/>
 ##### Creating an instance of ``FECParameters`` using a fixed value for the symbol size and a minimum value for the number of source blocks
 ```java
+import net.fec.openrq.parameters.FECParameters;
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minAllowedNumSourceBlocks;
@@ -152,4 +154,3 @@ Since FEC parameters are bounded, there is a maximum length for the source data 
 [ReadableByteChannel]: http://docs.oracle.com/javase/7/docs/api/java/nio/channels/ReadableByteChannel.html
 
 [readFromCh]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#readFrom(java.nio.channels.ReadableByteChannel)
-
