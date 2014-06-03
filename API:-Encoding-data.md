@@ -1,6 +1,8 @@
 This page describes in detail how to create and use encoders for [source data](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-data).
 
-Class [``net.fec.openrq.encoder.DataEncoder``][DataEncoder] (abbreviated here to ``DataEncoder`` for simplicity) provides the interface to access encoders for individual [source blocks](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-blocks).
+Class [``net.fec.openrq.encoder.SourceBlockEncoder``][SourceBlockEncoder] (abbreviated here to ``SourceBlockEncoder`` for simplicity) provides the interface for encoding individual [source blocks](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-blocks).
+
+Class [``net.fec.openrq.encoder.DataEncoder``][DataEncoder] (abbreviated here to ``DataEncoder`` for simplicity) provides the interface for accessing ``SourceBlockEncoder`` instances.
 
 Class [``net.fec.openrq.OpenRQ``][OpenRQ] (abbreviated here to ``OpenRQ`` for simplicity) provides static factory methods for creating ``DataEncoder`` instances.
 
@@ -9,8 +11,15 @@ Class [``net.fec.openrq.OpenRQ``][OpenRQ] (abbreviated here to ``OpenRQ`` for si
 ### Creating data encoders <a name="-creating-data-encoders"></a>
 
 You can create an instance of ``DataEncoder`` from a:
-- **byte[]**: call method [``OpenRQ.newEncoder(array, parameters)``][newEncoder] or method [``OpenRQ.newEncoder(array, offset, parameters)``][newEncoderOff]
+- **byte[]**: call one of these static factory methods:
+ - [``OpenRQ.newEncoder(array, parameters)``][newEncoder]
+ - [``OpenRQ.newEncoder(array, offset, parameters)``][newEncoderOff]
 
+### Accessing source block encoders <a name="-accessing-source-block-encoders"></a>
+
+You can access ``SourceBlockEncoder`` instances from a ``DataEncoder`` object ``dataEnc`` by:
+- **retrieving individual instances**: [``dataEnc.sourceBlock(sourceBlockNumber)``][sourceBlock]
+- **traversing all instances**: [``dataEnc.sourceBlockIterable()``][sourceBlockIterable]
 
 ### Coding examples <a name="-coding-examples"></a>
 
@@ -88,6 +97,8 @@ public class MyEncoders {
 }
 ```
 <!--- links -->
+[SourceBlockEncoder]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/encoder/SourceBlockEncoder.html
+
 [DataEncoder]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/encoder/DataEncoder.html
 
 [OpenRQ]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/OpenRQ.html
@@ -95,5 +106,9 @@ public class MyEncoders {
 [newEncoder]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/OpenRQ.html#newEncoder(byte[],%20net.fec.openrq.parameters.FECParameters)
 
 [newEncoderOff]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/OpenRQ.html#newEncoder(byte[],%20int,%20net.fec.openrq.parameters.FECParameters)
+
+[sourceBlock]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/encoder/DataEncoder.html#sourceBlock(int)
+
+[sourceBlockIterable]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/encoder/DataEncoder.html#sourceBlockIterable()
 
 [ArrayDataEncoder]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/ArrayDataEncoder.html
