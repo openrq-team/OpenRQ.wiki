@@ -25,8 +25,8 @@ To create an instance of ``FECParameters`` you can use one of these static facto
 ### Transmitting FEC Parameters <a name="transmitting-fec-parameters-"></a>
 
 It is possible to convert the parameters to a sequence of bytes in a specific format, and parse ``FECParameters`` instances from well defined sequences of bytes. Methods are provided to write/read the sequence of bytes using a:
-- **``byte[]``**: see [write][writeToArray] and [read][readFromArray] methods.
-- **[``ByteBuffer``][ByteBuffer]**: see [write][writeToBuf] and [read][readFromBuf] methods.
+- **``byte[]``**: see [conversion][asArray], [write][writeToArray] and [read][readFromArray] methods.
+- **[``ByteBuffer``][ByteBuffer]**: see [conversion][asBuffer], [write][writeToBuf] and [read][readFromBuf] methods.
 - **[``DataOutput``][DataOutput]**: see [write][writeToOut] method; use for example instances of [``DataOutputStream``][DataOutputStream].
 - **[``DataInput``][DataInput]**: see [read][readFromIn] method; use for example instances of  [``DataInputStream``][DataInputStream].
 - **[``WritableByteChannel``][WritableByteChannel]**: see [write][writeToCh] method; use for example instances of [``SocketChannel``][SocketChannel].
@@ -129,11 +129,15 @@ Since FEC parameters are bounded, there is a maximum length for the source data 
 
 [deriveParams]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#deriveParameters(long,%20int,%20int)
 
+[asArray]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#asArray()
+
 [writeToArray]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#writeTo(byte[],%20int)
 
 [readFromArray]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#parse(byte[],%20int)
 
 [ByteBuffer]: http://docs.oracle.com/javase/7/docs/api/java/nio/ByteBuffer.html
+
+[asBuffer]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#asBuffer()
 
 [writeToBuf]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/parameters/FECParameters.html#writeTo(java.nio.ByteBuffer)
 
