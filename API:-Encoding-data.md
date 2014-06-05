@@ -1,17 +1,24 @@
-This page describes in detail how to create and use encoders for [source data](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-data).
+This page describes in detail how to create and use encoders for [source data](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-data) and [source blocks](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-blocks).
 
-Class [``net.fec.openrq.encoder.SourceBlockEncoder``][SourceBlockEncoder] (abbreviated here to ``SourceBlockEncoder`` for simplicity) provides the interface for encoding individual [source blocks](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-blocks).
+- [Main Classes](#-main-classes)
+- [Creating data encoders](#-creating-data-encoders)
+- [Accessing source block encoders](#-accessing-source-block-encoders)
+- [Coding examples](#-coding-examples)
+
+---
+
+### Main Classes <a name="-main-classes"></a>
+
+Class [``net.fec.openrq.encoder.SourceBlockEncoder``][SourceBlockEncoder] (abbreviated here to ``SourceBlockEncoder`` for simplicity) provides the interface for encoding individual source blocks.
 
 Class [``net.fec.openrq.encoder.DataEncoder``][DataEncoder] (abbreviated here to ``DataEncoder`` for simplicity) provides the interface for accessing ``SourceBlockEncoder`` instances.
 
 Class [``net.fec.openrq.OpenRQ``][OpenRQ] (abbreviated here to ``OpenRQ`` for simplicity) provides static factory methods for creating ``DataEncoder`` instances.
 
----
-
 ### Creating data encoders <a name="-creating-data-encoders"></a>
 
 You can create an instance of ``DataEncoder`` from a:
-- **byte[]**: call one of these static factory methods:
+- **byte[ ]**: call one of these static factory methods:
  - [``OpenRQ.newEncoder(array, parameters)``][newEncoder]
  - [``OpenRQ.newEncoder(array, offset, parameters)``][newEncoderOff]
 
@@ -69,7 +76,7 @@ _Note that an array of bytes cannot have more than ``Integer.MAX_VALUE`` (2 147 
 <br/>
 <br/>
 <br/>
-##### Encoding all source blocks, sequentially
+##### Accessing source blocks
 ```java
 import net.fec.openrq.encoder.DataEncoder;
 import net.fec.openrq.encoder.SourceBlockEncoder;
@@ -90,12 +97,67 @@ public class MyEncoders {
         }
     }
 
+    /**
+     * Encodes a specific source block from a data encoder.
+     * 
+     * @param dataEnc
+     *            A data encoder
+     * @param sbn
+     *            A "source block number": the identifier of the source block to be encoded
+     */
+    public static void encodeBlock(DataEncoder dataEnc, int sbn) {
+
+        SourceBlockEncoder sbEnc = dataEnc.sourceBlock(sbn);
+        encodeSourceBlock(sbEnc);
+    }
+
     private static void encodeSourceBlock(SourceBlockEncoder sbEnc) {
 
         // encode the source block
     }
 }
 ```
+In this example we provide two methods for accessing the source blocks for encoding. The first method traverses all source blocks sequentially, while the second accesses a specific block. Since all source blocks are independent of each other, the encoding may be done **in parallel**, e.g by accessing each source block in a separate thread.
+<br/>
+<br/>
+<br/>
+##### Encoding source blocks
+```java
+import net.fec.openrq.EncodingPacket;
+import net.fec.openrq.encoder.SourceBlockEncoder;
+
+
+public class MyEncoders {
+
+    private static void encodeSourceBlock(SourceBlockEncoder sbEnc) {
+
+        // send all source symbols
+        for (EncodingPacket pac : sbEnc.sourcePacketsIterable()) {
+            sendPacket(pac);
+        }
+
+        // number of repair symbols
+        int nr = numberOfRepairSymbols();
+
+        // send nr repair symbols
+        for (EncodingPacket pac : sbEnc.repairPacketsIterable(nr)) {
+            sendPacket(pac);
+        }
+    }
+
+    private static int numberOfRepairSymbols() {
+
+        // return a number of repair symbols to encode
+        // (e.g. the number may depend on a channel loss rate)
+    }
+
+    private static void sendPacket(EncodingPacket pac) {
+
+        // send the packet to the receiver
+    }
+}
+```
+
 <!--- links -->
 [SourceBlockEncoder]: http://openrq-team.github.io/openrq/docs/net/fec/openrq/encoder/SourceBlockEncoder.html
 
