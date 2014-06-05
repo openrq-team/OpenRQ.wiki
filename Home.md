@@ -10,3 +10,4 @@ Please follow any of the links below for further information:
 * [Javadoc Documentation](http://openrq-team.github.io/openrq/docs)
 * API
  * [FEC Parameters](https://github.com/openrq-team/OpenRQ/wiki/API:-FEC-Parameters)
+ * [Encoding data](https://github.com/openrq-team/OpenRQ/wiki/API:-Encoding-data)
