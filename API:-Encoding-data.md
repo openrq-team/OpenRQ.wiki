@@ -1,13 +1,13 @@
 This page describes in detail how to create and use encoders for [source data](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-data) and [source blocks](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-source-blocks).
 
-- [Main Classes](#-main-classes)
-- [Creating data encoders](#-creating-data-encoders)
-- [Accessing source block encoders](#-accessing-source-block-encoders)
-- [Coding examples](#-coding-examples)
+- [Main Classes](#main-classes-)
+- [Creating data encoders](#creating-data-encoders-)
+- [Accessing source block encoders](#accessing-source-block-encoders-)
+- [Coding examples](#coding-examples-)
 
 ---
 
-### Main Classes <a name="-main-classes"></a>
+### Main Classes <a name="main-classes-"></a>
 
 Class [``net.fec.openrq.encoder.SourceBlockEncoder``][SourceBlockEncoder] (abbreviated here to ``SourceBlockEncoder`` for simplicity) provides the interface for encoding individual source blocks.
 
@@ -15,20 +15,20 @@ Class [``net.fec.openrq.encoder.DataEncoder``][DataEncoder] (abbreviated here to
 
 Class [``net.fec.openrq.OpenRQ``][OpenRQ] (abbreviated here to ``OpenRQ`` for simplicity) provides static factory methods for creating ``DataEncoder`` instances.
 
-### Creating data encoders <a name="-creating-data-encoders"></a>
+### Creating data encoders <a name="creating-data-encoders-"></a>
 
 You can create an instance of ``DataEncoder`` from a:
 - **byte[ ]**: call one of these static factory methods:
  - [``OpenRQ.newEncoder(array, parameters)``][newEncoder]
  - [``OpenRQ.newEncoder(array, offset, parameters)``][newEncoderOff]
 
-### Accessing source block encoders <a name="-accessing-source-block-encoders"></a>
+### Accessing source block encoders <a name="accessing-source-block-encoders-"></a>
 
 You can access ``SourceBlockEncoder`` instances from a ``DataEncoder`` object ``dataEnc`` by:
 - **retrieving individual instances**: [``dataEnc.sourceBlock(sourceBlockNumber)``][sourceBlock]
 - **traversing all instances**: [``dataEnc.sourceBlockIterable()``][sourceBlockIterable]
 
-### Coding examples <a name="-coding-examples"></a>
+### Coding examples <a name="coding-examples-"></a>
 
 ##### Creating an instance of ``DataEncoder`` using an array of bytes
 ```java
