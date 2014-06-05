@@ -1,12 +1,15 @@
 This page describes in detail the [FEC parameters](https://github.com/openrq-team/OpenRQ/wiki/Concepts#-fec-parameters), how to create and transmit them, and shows some coding examples.
 
-Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated here to ``FECParameters`` for simplicity) is a container class for the FEC parameters. It is an **immutable** class and only instances that contain valid parameters can be created.
-
+- [Main classes](#main-classes-)
 - [Creating FEC Parameters](#creating-fec-parameters-)
 - [Transmitting FEC Parameters](#transmitting-fec-parameters-)
 - [Coding examples](#coding-examples-)
 
 ---
+
+### Main Classes <a name="main-classes-"></a>
+
+Class [``net.fec.openrq.parameters.FECParameters``][FECParameters] (abbreviated here to ``FECParameters`` for simplicity) is a container class for the FEC parameters. It is an **immutable** class and only instances that contain valid parameters can be created.
 
 ### Creating FEC Parameters <a name="creating-fec-parameters-"></a>
 
