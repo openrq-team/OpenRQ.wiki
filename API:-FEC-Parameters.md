@@ -122,7 +122,7 @@ public class MyParameters {
     }
 }
 ```
-In this example we use a fixed value for the symbol size for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We also make sure that the least number of source blocks is used, in order to maximize the number of source symbols in each block, which maximizes the utility of the RaptorQ code.
+In this example we use a fixed value for the symbol size for simplicity and it corresponds to the maximum payload length for a IP/UDP packet that avoids IP fragmentation in most cases (1500 bytes is the MTU for Ethernet v2). We also make sure that the least possible number of source blocks is used, in order to maximize the number of source symbols in each block, which maximizes the efficiency of the RaptorQ code.
 
 Since FEC parameters are bounded, there is a maximum length for the source data given a symbol size. For a symbol size of 1472 bytes, the maximum allowed data length is 21 658 752 000 bytes, or 19.79 GiB.
 <!--- links -->
