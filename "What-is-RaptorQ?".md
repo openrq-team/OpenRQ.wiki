@@ -36,5 +36,5 @@ Currently, the closest solution to an ideal _digital fountain code_ and specifie
 
 For example, from data partitioned into ``K`` source symbols, the RaptorQ decoder can:
 - with a set of any ``K`` encoding symbols, successfully decode the original data with **99%** probability
-- with a set of any ``K + 1`` encoding symbols, successfully decode the original data with **99,99%** probability
-- with a set of any ``K + 2`` encoding symbols, successfully decode the original data with **99,9999%** probability (one in a million chance of failure)
+- with a set of any ``K + 1`` encoding symbols, successfully decode the original data with **99.99%** probability
+- with a set of any ``K + 2`` encoding symbols, successfully decode the original data with **99.9999%** probability (one in a million chance of failure)
