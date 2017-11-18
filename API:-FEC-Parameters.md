@@ -37,7 +37,7 @@ It is possible to convert the parameters to a sequence of bytes in a specific fo
 
 ### Coding examples <a name="coding-examples-"></a>
 
-##### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
+#### Creating an instance of ``FECParameters`` using fixed values for the payload length and maximum decoding block size
 ```java
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minDataLength;
@@ -83,7 +83,7 @@ Since FEC parameters are bounded, there is a maximum length for the source data 
 <br/>
 <br/>
 <br/>
-##### Creating an instance of ``FECParameters`` using a fixed value for the symbol size and a minimum value for the number of source blocks
+#### Creating an instance of ``FECParameters`` using a fixed value for the symbol size and a minimum value for the number of source blocks
 ```java
 import static net.fec.openrq.parameters.ParameterChecker.maxAllowedDataLength;
 import static net.fec.openrq.parameters.ParameterChecker.minAllowedNumSourceBlocks;
